@@ -1,0 +1,134 @@
+---
+const categories = [
+    { label: "Enfoque", content: "Terapia cognitivo-comportamental." },
+    {
+        label: "Especialidades",
+        content:
+            "Trastornos de ansiedad, TOC, Síndrome de Pánico, Fobia Social, Trastornos Depresivos y Desarrollo de Hábitos Saludables.",
+    },
+    { label: "Público", content: "Adultos y adolescentes." },
+    {
+        label: "Experiencia",
+        content:
+            "+10 años de experiencia clínica, proporcionando una atención empática y enfocada en resultados reales.",
+    },
+    {
+        label: "Neurociencia",
+        content:
+            "Uso del conocimiento sobre el funcionamiento del cerebro para optimizar el tratamiento y la salud mental.",
+    },
+];
+---
+
+<section class="py-24 bg-brand-charcoal relative overflow-hidden" id="sobre">
+    <div class="flare-glow top-0 right-0 translate-x-1/2 opacity-20"></div>
+
+    <div
+        class="max-w-7xl mx-auto px-6 grid md:grid-cols-[1fr_1.5fr] gap-16 items-center"
+    >
+        <!-- Biography Info -->
+        <div id="about-bio" class="order-2 md:order-1 relative z-10 opacity-0">
+            <h2 class="font-serif text-4xl text-white mb-10">
+                Jhoana Castillo:
+            </h2>
+            <div class="space-y-6">
+                {
+                    categories.map((cat) => (
+                        <div class="border-l border-brand-gold/30 pl-6 group bio-category">
+                            <h3 class="text-white font-bold uppercase text-[10px] tracking-widest mb-1 group-hover:text-brand-gold transition-colors">
+                                • {cat.label}:
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed max-w-lg">
+                                {cat.content}
+                            </p>
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
+
+        <!-- Portrait Area -->
+        <div
+            id="about-portrait"
+            class="order-1 md:order-2 relative flex justify-center opacity-0"
+        >
+            <!-- Circular Badge Effect -->
+            <div class="absolute inset-0 flex items-center justify-center p-8">
+                <div
+                    class="w-full h-full border border-brand-gold/10 rounded-full animate-[spin_20s_linear_infinite]"
+                >
+                </div>
+            </div>
+
+            <div
+                class="relative z-10 p-4 bg-brand-dark/20 backdrop-blur-sm rounded-lg border border-white/5 shadow-2xl overflow-hidden hover:scale-[1.02] transition-transform duration-700"
+            >
+                <div
+                    class="aspect-[3/4] w-full max-w-sm rounded-sm overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000"
+                >
+                    <img
+                        alt="Dra. Jhoana Castillo"
+                        class="w-full h-full object-cover"
+                        src="/images/psicologa.png"
+                    />
+                </div>
+
+                <!-- Hover Badge Overlay -->
+                <div
+                    class="absolute top-8 right-8 bg-brand-dark/80 backdrop-blur px-3 py-1 border border-brand-gold/30 rounded-full"
+                >
+                    <span
+                        class="text-[8px] uppercase tracking-widest text-brand-gold"
+                        >Psicóloga Clínica</span
+                    >
+                </div>
+            </div>
+
+            <!-- Experience Badge -->
+            <div
+                id="experience-badge"
+                class="absolute -bottom-8 -right-8 w-32 h-32 bg-brand-dark border border-brand-gold shadow-2xl rounded-full flex flex-col items-center justify-center p-2 text-center z-20 opacity-0"
+            >
+                <span class="font-serif text-brand-gold text-2xl font-bold"
+                    >10+</span
+                >
+                <span
+                    class="text-[7px] uppercase tracking-widest leading-tight text-white"
+                    >Años de <br />experiencia</span
+                >
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { animate, inView, stagger } from "motion";
+
+    // Bio information animation
+    inView("#about-bio", (target) => {
+        animate(target, { opacity: [0, 1], x: [-30, 0] }, { duration: 1 });
+        animate(
+            ".bio-category",
+            { opacity: [0, 1], x: [-10, 0] },
+            { delay: stagger(0.1, { startDelay: 0.5 }) },
+        );
+    });
+
+    // Portrait animation
+    inView("#about-portrait", (target) => {
+        animate(
+            target,
+            { opacity: [0, 1], scale: [0.9, 1] },
+            { duration: 1.2 },
+        );
+    });
+
+    // Experience badge animation
+    inView("#experience-badge", (target) => {
+        animate(
+            target,
+            { opacity: [0, 1], scale: [0, 1], rotate: [-10, 0] },
+            { duration: 0.8, delay: 0.8 },
+        );
+    });
+</script>

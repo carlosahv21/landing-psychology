@@ -1,0 +1,108 @@
+---
+const symptoms = [
+    "Estar ansioso todo el tiempo",
+    "Estar irritado todo el tiempo",
+    "Preocuparse por la opinión de los demás todo el tiempo",
+    "Estar triste todo el tiempo",
+    "Sensación de cansancio constante",
+    "Estar en una lucha interna constante",
+    "Querer complacer a todos todo el tiempo",
+    "Exigirse demasiado a uno mismo",
+];
+---
+
+<section id="metodo" class="py-24 bg-brand-dark overflow-hidden relative">
+    <!-- Background Flares -->
+    <div
+        class="flare-glow top-0 right-0 translate-x-1/2 -translate-y-1/2 opacity-10"
+    >
+    </div>
+    <div
+        class="flare-glow bottom-0 left-0 -translate-x-1/2 translate-y-1/2 opacity-10"
+    >
+    </div>
+
+    <div
+        class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center relative z-10"
+    >
+        <!-- Brain illustration -->
+        <div id="problem-brain" class="relative order-2 md:order-1 opacity-0">
+            <div
+                class="aspect-square w-full max-w-md mx-auto relative flex items-center justify-center"
+            >
+                <img
+                    alt="Ilustración del cerebro"
+                    class="w-full h-full object-contain relative z-10 opacity-60 grayscale brightness-125"
+                    src="/images/brain.png"
+                />
+                <div
+                    class="absolute inset-0 bg-brand-gold/10 mix-blend-screen animate-pulse blur-3xl rounded-full"
+                >
+                </div>
+            </div>
+        </div>
+
+        <!-- Symptoms list -->
+        <div class="order-1 md:order-2">
+            <h2
+                id="problem-title"
+                class="font-serif text-3xl md:text-4xl text-white mb-8 opacity-0"
+            >
+                NO ES NORMAL NI SALUDABLE
+            </h2>
+            <ul class="space-y-2">
+                {
+                    symptoms.map((symptom) => (
+                        <li class="p-3 border-b border-white/5 flex items-center gap-4 hover:bg-white/5 transition-colors group opacity-0 symptom-item">
+                            <span class="gold-sphere flex-shrink-0 scale-75 group-hover:scale-100 transition-transform duration-300" />
+                            <span class="text-[12px] uppercase tracking-[0.15em] font-semibold text-gray-400 group-hover:text-white transition-colors">
+                                {symptom}
+                            </span>
+                        </li>
+                    ))
+                }
+            </ul>
+            <p
+                id="problem-footer"
+                class="mt-8 text-sm italic text-gray-500 opacity-0"
+            >
+                Estos síntomas no son tú, son solo un estado que puedes aprender
+                a controlar y equilibrar.
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { animate, inView, stagger } from "motion";
+
+    // Brain illustration animation
+    inView("#problem-brain", (target) => {
+        animate(
+            target,
+            { opacity: [0, 1], scale: [0.8, 1] },
+            { duration: 1.2 },
+        );
+    });
+
+    // Content animations
+    inView("#problem-title", (target) => {
+        animate(target, { opacity: [0, 1], y: [20, 0] }, { duration: 0.8 });
+    });
+
+    inView(
+        ".symptom-item",
+        () => {
+            animate(
+                ".symptom-item",
+                { opacity: [0, 1], x: [30, 0] },
+                { duration: 0.4, delay: stagger(0.1) },
+            );
+        },
+        { amount: 0.2 },
+    );
+
+    inView("#problem-footer", (target) => {
+        animate(target, { opacity: [0, 1] }, { duration: 1, delay: 0.5 });
+    });
+</script>

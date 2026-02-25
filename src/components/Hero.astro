@@ -1,0 +1,119 @@
+---
+
+---
+
+<section
+    class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-dark-mesh"
+>
+    <!-- Background Flares -->
+    <div
+        class="flare-glow top-0 left-0 -translate-x-1/2 -translate-y-1/2 opacity-20"
+    >
+    </div>
+    <div
+        class="flare-glow bottom-0 right-0 translate-x-1/4 translate-y-1/4 opacity-10"
+    >
+    </div>
+    <div
+        class="flare-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5"
+    >
+    </div>
+
+    <div
+        class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10 w-full"
+    >
+        <!-- Hero Content -->
+        <div class="py-12 relative z-20">
+            <div
+                id="hero-badge"
+                class="inline-block px-3 py-1 border border-brand-gold/30 rounded-full text-[10px] uppercase tracking-[0.3em] text-brand-gold mb-6 opacity-0"
+            >
+                Psicología Clínica Especializada
+            </div>
+            <h1
+                id="hero-title"
+                class="font-serif text-5xl md:text-7xl text-white leading-tight mb-8 opacity-0"
+            >
+                Conquista tu <br />
+                <span class="gold-text-gradient italic"
+                    >autonomía emocional.</span
+                >
+            </h1>
+            <ul id="hero-list" class="space-y-4 mb-10 text-lg opacity-80">
+                <li class="flex items-center gap-3 opacity-0 hero-item">
+                    <span class="gold-sphere"></span>
+                    Productividad
+                </li>
+                <li class="flex items-center gap-3 opacity-0 hero-item">
+                    <span class="gold-sphere"></span>
+                    Inteligencia Emocional
+                </li>
+                <li class="flex items-center gap-3 opacity-0 hero-item">
+                    <span class="gold-sphere"></span>
+                    Relaciones Saludables
+                </li>
+            </ul>
+            <div
+                id="hero-cta"
+                class="flex flex-col sm:flex-row gap-4 opacity-0"
+            >
+                <button
+                    class="gold-gradient text-black font-bold py-4 px-10 rounded-full uppercase tracking-widest text-sm hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all cursor-pointer hover:scale-105 active:scale-95"
+                >
+                    Agendar Sesión
+                </button>
+            </div>
+        </div>
+
+        <!-- Hero Image -->
+        <div
+            id="hero-image-container"
+            class="relative self-end lg:-mr-24 xl:-mr-32 opacity-0"
+        >
+            <div
+                class="relative z-10 grayscale hover:grayscale-0 transition-all duration-1000"
+            >
+                <img
+                    alt="Jhoana Castillo"
+                    class="w-full h-auto object-contain object-bottom max-h-[85vh] md:max-h-[90vh]"
+                    src="/images/psicologa.png"
+                />
+            </div>
+            <div
+                class="absolute bottom-0 -left-10 w-64 h-64 bg-brand-gold/10 blur-[100px] rounded-full"
+            >
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { animate, stagger } from "motion";
+
+    // Hero entrance animations
+    animate(
+        "#hero-badge",
+        { opacity: [0, 1], y: [20, 0] },
+        { duration: 0.8, delay: 0.2 },
+    );
+    animate(
+        "#hero-title",
+        { opacity: [0, 1], y: [30, 0] },
+        { duration: 1, delay: 0.4 },
+    );
+    animate(
+        ".hero-item",
+        { opacity: [0, 1], x: [-20, 0] },
+        { duration: 0.5, delay: (i) => 0.8 + i * 0.2 },
+    );
+    animate(
+        "#hero-cta",
+        { opacity: [0, 1], y: [20, 0] },
+        { duration: 0.8, delay: 1.4 },
+    );
+    animate(
+        "#hero-image-container",
+        { opacity: [0, 1], x: [50, 0] },
+        { duration: 1.2, delay: 0.6 },
+    );
+</script>

@@ -1,0 +1,36 @@
+---
+
+---
+
+<section class="py-24 bg-brand-charcoal relative overflow-hidden">
+    <div class="absolute inset-0 gold-gradient opacity-5"></div>
+    <div
+        id="cta-container"
+        class="max-w-4xl mx-auto px-6 text-center relative z-10 opacity-0"
+    >
+        <h2
+            class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight"
+        >
+            ¿Listo para iniciar tu <br />
+            <span class="italic text-brand-gold">viaje de transformación?</span>
+        </h2>
+        <p class="text-gray-400 mb-10 text-lg">
+            Las sesiones se realizan en línea, garantizando flexibilidad y total
+            privacidad dondequiera que estés.
+        </p>
+        <button
+            class="gold-gradient text-black font-bold py-5 px-12 rounded-sm uppercase tracking-[0.2em] text-sm hover:scale-105 transition-transform duration-300 shadow-xl cursor-pointer"
+        >
+            Hablar con especialista ahora
+        </button>
+    </div>
+</section>
+
+<script>
+    import { animate, inView } from "motion";
+
+    // CTA section entrance animation
+    inView("#cta-container", (target) => {
+        animate(target, { opacity: [0, 1], y: [30, 0] }, { duration: 1 });
+    });
+</script>

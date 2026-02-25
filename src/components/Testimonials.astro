@@ -1,0 +1,73 @@
+---
+const testimonials = [
+    {
+        quote: "¡Patrícia es increíble! Conduce la terapia de forma ligera y siempre busca entender nuestras angustias. Me ayudó en uno de los momentos más difíciles.",
+        name: "Glória",
+        time: "Paciente hace 1 año",
+    },
+    {
+        quote: "Me ayudó a superar muchos miedos y bloqueos con técnicas simples para controlar la ansiedad. Estoy agradecida por la terapia con ella.",
+        name: "Raphaella",
+        time: "Paciente hace 6 meses",
+    },
+    {
+        quote: "Profesional increíble que siempre me hizo sentir cómodo y me ayudó a recuperar una calidad de vida que no tenía hace años.",
+        name: "Luís",
+        time: "Paciente hace 2 años",
+    },
+];
+---
+
+<section
+    class="py-24 bg-brand-dark bg-radial-subtle-bottom-right"
+    id="depoimentos"
+>
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="font-serif text-center text-3xl text-white mb-16">
+            Lo que dicen sobre las sesiones
+        </h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            {
+                testimonials.map((t) => (
+                    <div class="p-8 bg-brand-charcoal/50 border border-white/5 rounded-sm flex flex-col justify-between opacity-0 testimonial-card">
+                        <p class="italic text-gray-400 mb-8 leading-relaxed">
+                            "{t.quote}"
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-gold/20 flex items-center justify-center">
+                                <span class="font-serif text-brand-gold text-sm font-bold">
+                                    {t.name[0]}
+                                </span>
+                            </div>
+                            <div>
+                                <p class="text-white text-xs font-bold uppercase tracking-widest">
+                                    {t.name}
+                                </p>
+                                <p class="text-[10px] text-gray-500 uppercase">
+                                    {t.time}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<script>
+    import { animate, inView, stagger } from "motion";
+
+    // Testimonial cards staggered animation
+    inView(
+        ".testimonial-card",
+        () => {
+            animate(
+                ".testimonial-card",
+                { opacity: [0, 1], y: [20, 0] },
+                { duration: 0.6, delay: stagger(0.2) },
+            );
+        },
+        { amount: 0.2 },
+    );
+</script>

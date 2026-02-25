@@ -1,0 +1,73 @@
+---
+
+---
+
+<nav
+    class="fixed w-full z-40 bg-brand-dark/80 backdrop-blur-md border-b border-white/5"
+>
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <div
+                class="w-10 h-10 border border-brand-gold rounded-full flex items-center justify-center"
+            >
+                <span class="font-serif text-brand-gold font-bold">JC</span>
+            </div>
+        </div>
+        <div
+            class="hidden md:flex gap-8 text-sm uppercase tracking-widest font-semibold"
+        >
+            <a class="hover:text-brand-gold transition-colors" href="#metodo"
+                >Método</a
+            >
+            <a class="hover:text-brand-gold transition-colors" href="#online"
+                >Online</a
+            >
+            <a class="hover:text-brand-gold transition-colors" href="#sobre"
+                >Sobre mí</a
+            >
+            <a
+                class="hover:text-brand-gold transition-colors"
+                href="#depoimentos">Testimonios</a
+            >
+        </div>
+        <a
+            class="px-6 py-2 border border-brand-gold text-brand-gold text-sm font-bold uppercase tracking-widest hover:bg-brand-gold hover:text-black transition-all duration-300"
+            href="#"
+        >
+            Agendar
+        </a>
+    </div>
+</nav>
+
+<script>
+    // Smooth scroll and URL cleanup
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    navLinks.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+
+            // Only handle internal relative links (starting with #)
+            if (href && href.startsWith("#") && href.length > 1) {
+                e.preventDefault();
+                const targetId = href.substring(1);
+                const targetElement = document.getElementById(targetId);
+
+                if (targetElement) {
+                    // Smooth scroll to target
+                    targetElement.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                    });
+
+                    // Update URL without adding hash to history
+                    window.history.pushState(
+                        null,
+                        "",
+                        window.location.pathname,
+                    );
+                }
+            }
+        });
+    });
+</script>
